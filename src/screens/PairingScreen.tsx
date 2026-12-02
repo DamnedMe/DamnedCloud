@@ -48,14 +48,14 @@ export function PairingScreen() {
     <div className="center-screen">
       <div className="logo">DAMNEDCLOUD</div>
       <div className="muted" style={{ textAlign: 'center' }}>
-        Controllo remoto di DamnedIDE
+        Controllo remoto di Ideal
       </div>
 
       {pairing && (
         <div className="card">
           <div className="row">
             <MonitorCheck size={18} color="var(--accent)" />
-            <strong>Conferma l’associazione su DamnedIDE</strong>
+            <strong>Conferma l’associazione su Ideal</strong>
           </div>
           <div className="row">
             <span className="spinner" />
@@ -72,7 +72,7 @@ export function PairingScreen() {
           <strong>Associa {WEB ? 'questo browser' : 'il telefono'}</strong>
         </div>
         <div className="muted">
-          Su PC apri DamnedIDE → Impostazioni → Accesso remoto → <strong>{WEB ? 'Browser (webapp)' : 'App Android'}</strong> →
+          Su PC apri Ideal → Impostazioni → Accesso remoto → <strong>{WEB ? 'Browser (webapp)' : 'App Android'}</strong> →
           genera QR di associazione,{' '}
           {HOME_APP
             ? "poi tocca «Scansiona QR» qui e fotografalo: questa app sulla schermata Home ha un'associazione sua, separata dal browser (l'app Fotocamera aprirebbe il browser)."
@@ -102,7 +102,7 @@ export function PairingScreen() {
             rows={3}
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder={WEB ? 'codice o link copiato da DamnedIDE' : 'damnedcloud://pair?... oppure il codice copiato da DamnedIDE'}
+            placeholder={WEB ? 'codice o link copiato da Ideal' : 'damnedcloud://pair?... oppure il codice copiato da Ideal'}
             style={{ fontFamily: 'var(--mono)', fontSize: 12 }}
           />
         </label>

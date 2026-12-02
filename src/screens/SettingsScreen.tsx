@@ -33,7 +33,7 @@ export function SettingsScreen() {
   }
 
   const unpair = async () => {
-    if (!window.confirm('Disassociare questo telefono da DamnedIDE? Per riusarlo servirà un nuovo QR.')) return
+    if (!window.confirm('Disassociare questo telefono da Ideal? Per riusarlo servirà un nuovo QR.')) return
     setBusy(true)
     await forget()
   }
@@ -101,12 +101,12 @@ export function SettingsScreen() {
           <Info size={15} color="var(--accent)" />
           <strong>Versioni</strong>
         </div>
-        <div className="row between"><span className="muted">App</span><span className="mono" style={{ fontSize: 12 }}>DamnedCloud {appVersion}</span></div>
+        <div className="row between"><span className="muted">App</span><span className="mono" style={{ fontSize: 12 }}>eco_ {appVersion}</span></div>
         <div className="row between"><span className="muted">IDE</span><span className="mono" style={{ fontSize: 12 }}>{info ? `${info.ide} ${info.ideVersion}` : '—'}</span></div>
         <div className="row between"><span className="muted">Protocollo</span><span className="mono" style={{ fontSize: 12 }}>{info ? `v${info.protocolVersion}` : '—'}</span></div>
         {web ? (
           <div className="muted" style={{ fontSize: 12 }}>
-            La webapp è quella inclusa in DamnedIDE: quando aggiorni l’IDE la pagina si ricarica da sola con la nuova versione.
+            La webapp è quella inclusa in Ideal: quando aggiorni l’IDE la pagina si ricarica da sola con la nuova versione.
           </div>
         ) : updates.update ? (
           <button className="btn primary" onClick={installAppUpdate}>

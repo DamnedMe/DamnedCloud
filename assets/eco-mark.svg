@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- eco_ mark: the Ideal "i" with its tail (the IDE logo) sending waves -->
+  <g transform="translate(-6 4)">
+    <circle cx="44" cy="22" r="11" fill="#DDD6FE"/>
+    <path d="M44 44 V68 Q44 84 60 82 L70 80" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62.4 9.4 A22 22 0 0 1 62.4 34.6 M71.2 2.4 A33 33 0 0 1 71.2 41.6" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

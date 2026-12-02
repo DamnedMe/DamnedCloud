@@ -227,8 +227,8 @@ export function QrScanner({ onResult, onClose }: { onResult: (text: string) => v
           <Camera size={42} color="var(--accent)" />
           <div className="muted" style={{ textAlign: 'center' }}>
             {Capacitor.isNativePlatform()
-              ? 'Scatta una foto del QR di associazione mostrato da DamnedIDE.'
-              : "Qui il browser non concede la fotocamera dal vivo. Più comodo: inquadra il QR di associazione di DamnedIDE con l'app Fotocamera del telefono, si apre la webapp già associata. Oppure scattagli una foto."}
+              ? 'Scatta una foto del QR di associazione mostrato da Ideal.'
+              : "Qui il browser non concede la fotocamera dal vivo. Più comodo: inquadra il QR di associazione di Ideal con l'app Fotocamera del telefono, si apre la webapp già associata. Oppure scattagli una foto."}
           </div>
         </div>
       )}

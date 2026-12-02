@@ -127,7 +127,7 @@ export default function App() {
       {pairing ? (
         <div className="conn-banner info">
           <span className="spinner" />
-          <span className="grow">{pairingCode ? `Conferma sul PC: codice ${pairingCode}` : 'Conferma l’associazione su DamnedIDE'}</span>
+          <span className="grow">{pairingCode ? `Conferma sul PC: codice ${pairingCode}` : 'Conferma l’associazione su Ideal'}</span>
         </div>
       ) : status !== 'open' ? (
         <div className="conn-banner">
