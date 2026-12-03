@@ -18,10 +18,10 @@ def signingValue = { String name -> System.getenv(name) ?: findProperty(name) }
 def stableKeystore = signingValue('ANDROID_KEYSTORE_FILE')
 
 android {
-    namespace = "com.damned.cloud"
+    namespace = "app.ideal.eco"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.damned.cloud"
+        applicationId "app.ideal.eco"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode appVersionCode

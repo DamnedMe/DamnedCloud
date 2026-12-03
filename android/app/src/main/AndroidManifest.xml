@@ -23,13 +23,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Pairing deep link: idealeco://pair?d=<payload> (damnedcloud://, the scheme before the rename, still opens) -->
+            <!-- Pairing deep link: idealeco://pair?d=<payload> -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="idealeco" />
-                <data android:scheme="damnedcloud" />
             </intent-filter>
 
         </activity>

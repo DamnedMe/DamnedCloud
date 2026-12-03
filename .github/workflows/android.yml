@@ -125,8 +125,8 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Stage APK
-        # DamnedCloud.apk is the same file under the name installs from before the rename look
-        # for (their update button opens …/releases/latest/download/DamnedCloud.apk)
+        # DamnedCloud.apk is the same file under the name the old DamnedCloud app downloads from its
+        # update button: it installs eco_ (a new app id) next to it, the way off the old app
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk ideal-eco.apk
           cp ideal-eco.apk DamnedCloud.apk

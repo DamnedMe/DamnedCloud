@@ -58,7 +58,7 @@ Per l'APK in locale serve Java 21 + Android SDK:
 npm run android:apk   # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-In CI l'APK viene compilato e allegato alla Release come `ideal-eco.apk` (più una copia `DamnedCloud.apk` per le installazioni di prima del rinomina, che cercano quel nome)
+In CI l'APK viene compilato e allegato alla Release come `ideal-eco.apk` (più una copia `DamnedCloud.apk`, che il pulsante aggiorna della vecchia DamnedCloud scarica)
 (workflow `.github/workflows/android.yml`).
 
 Ogni merge su `main` pubblica da solo la release successiva: il workflow crea il tag `vX.Y.Z`
@@ -137,10 +137,12 @@ il browser). Conviene quindi aggiungerla alla Home prima di associarla.
 
 ## Da DamnedCloud a eco_
 
-- `appId` (`com.damned.cloud`) e chiave di firma restano gli stessi: l'app installata si aggiorna sopra.
-- I link di associazione ora usano `idealeco://`; l'app apre ancora i vecchi `damnedcloud://`.
-- La pagina di associazione è su `https://damnedme.github.io/ideal-eco/pair/`.
-- L'alias della chiave nei secret resta `damnedcloud` (è un nome dentro il keystore, non visibile).
+- eco_ è un'app nuova (`app.ideal.eco`): si installa accanto a DamnedCloud, che poi si disinstalla,
+  e il telefono va associato di nuovo dall'IDE (Ideal).
+- Il pulsante «aggiorna» della vecchia DamnedCloud scarica la copia `DamnedCloud.apk` della release,
+  cioè eco_: è la strada per passare alla nuova app.
+- I link di associazione usano `idealeco://`; la pagina è su `https://damnedme.github.io/ideal-eco/pair/`.
+- La chiave di firma è la stessa; l'alias nei secret resta `damnedcloud` (è un nome dentro il keystore, non visibile).
 
 ## Icona
 
