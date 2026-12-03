@@ -104,7 +104,7 @@ export default function App() {
     return (
       <div className="app">
         <div className="center-screen">
-          <div className="logo">DAMNEDCLOUD</div>
+          <div className="logo">eco_</div>
           <div className="row" style={{ justifyContent: 'center' }}>
             <span className="spinner" />
           </div>

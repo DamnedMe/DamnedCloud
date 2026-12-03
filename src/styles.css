@@ -1,4 +1,4 @@
-/* Tokens from DamnedIDE (src/styles/themes/*.css): data-theme and the primary color come from the
+/* Tokens from Ideal (src/styles/themes/*.css): data-theme and the primary color come from the
    desktop (lib/theme.ts); #00aaff is the IDE's default primary color. */
 :root,
 [data-theme='dark'] {

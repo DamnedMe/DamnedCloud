@@ -46,7 +46,7 @@ export function PairingScreen() {
 
   return (
     <div className="center-screen">
-      <div className="logo">DAMNEDCLOUD</div>
+      <div className="logo">eco_</div>
       <div className="muted" style={{ textAlign: 'center' }}>
         Controllo remoto di Ideal
       </div>
@@ -102,7 +102,7 @@ export function PairingScreen() {
             rows={3}
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder={WEB ? 'codice o link copiato da Ideal' : 'damnedcloud://pair?... oppure il codice copiato da Ideal'}
+            placeholder={WEB ? 'codice o link copiato da Ideal' : 'idealeco://pair?... oppure il codice copiato da Ideal'}
             style={{ fontFamily: 'var(--mono)', fontSize: 12 }}
           />
         </label>

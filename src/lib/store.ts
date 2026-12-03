@@ -91,7 +91,7 @@ export function servedEndpoint(): ConnectionInfo | null {
 let servedByIde: string | null = null
 
 /**
- * Webapp "OTA": the page is the build shipped with DamnedIDE. When the bridge answers with another
+ * Webapp "OTA": the page is the build shipped with Ideal. When the bridge answers with another
  * IDE version (the IDE updated while the tab stayed open), reload to pick up the new build.
  */
 function reloadOnIdeUpdate(hello: HelloPayload): void {

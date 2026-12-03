@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
 
-// Port of DamnedIDE's MarkdownView (src/components/editor/MarkdownView.tsx): same parser, same
+// Port of Ideal's MarkdownView (src/components/editor/MarkdownView.tsx): same parser, same
 // subset (headings, bold/italic/strike/code/links, fenced code, lists, blockquotes, tables, rules).
 // React elements only, no dangerouslySetInnerHTML: untrusted markdown is escaped by React.
 

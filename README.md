@@ -1,8 +1,8 @@
 # eco_ · ideal eco_
 
-_Già DamnedCloud._
+_Già DamnedCloud. Repository: [DamnedMe/ideal-eco](https://github.com/DamnedMe/ideal-eco)._
 
-Client **Android** per il controllo remoto di [Ideal](https://github.com/DamnedMe/DamnedIDE) (già DamnedIDE).
+Client **Android** per il controllo remoto di [Ideal](https://github.com/DamnedMe/Ideal) (già DamnedIDE).
 
 eco_ si associa all'IDE in esecuzione sul PC (via **Tailscale**) e permette di
 vedere e comandare da telefono, con una UI pensata per il mobile:
@@ -40,7 +40,7 @@ Ideal (PC)                             eco_ (telefono)
 ```
 
 Il protocollo condiviso è `src/shared/remote/protocol.ts` (copia gemella in
-`DamnedIDE/src/shared/remote/protocol.ts`; vanno tenuti allineati). Lo stesso vale per
+`Ideal/src/shared/remote/protocol.ts`; vanno tenuti allineati). Lo stesso vale per
 `src/shared/changeGroups.ts` (raggruppamento delle modifiche, gemello di quello dell'IDE).
 
 ## Sviluppo
@@ -58,7 +58,7 @@ Per l'APK in locale serve Java 21 + Android SDK:
 npm run android:apk   # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-In CI l'APK viene compilato e allegato alla Release come `DamnedCloud.apk`
+In CI l'APK viene compilato e allegato alla Release come `ideal-eco.apk` (più una copia `DamnedCloud.apk` per le installazioni di prima del rinomina, che cercano quel nome)
 (workflow `.github/workflows/android.yml`).
 
 Ogni merge su `main` pubblica da solo la release successiva: il workflow crea il tag `vX.Y.Z`
@@ -104,7 +104,7 @@ uno alla volta e grandi (passo 1 → passo 2):
 
 | Scheda | Passo 1 | Passo 2 |
 |---|---|---|
-| **App Android** | QR fisso per scaricare l'APK | QR di associazione `damnedcloud://pair?d=…` (generato, scade in 5 minuti) |
+| **App Android** | QR fisso per scaricare l'APK | QR di associazione `idealeco://pair?d=…` (generato, scade in 5 minuti) |
 | **Browser (webapp)** | QR fisso con l'indirizzo della webapp (`http://<pc>:8765/`) | QR di associazione come link della webapp `http://<pc>:8765/#…` |
 
 Il QR di associazione inquadrato con l'app Fotocamera del telefono apre direttamente eco_
@@ -134,6 +134,13 @@ il browser). Conviene quindi aggiungerla alla Home prima di associarla.
 - Il PAT di Azure DevOps resta sul PC: il bridge rilegge tutto prima di creare le PR e crea solo
   PR di promozione tra i branch develop / qa / prod (mai cancellati, policy mai bypassate).
 - I percorsi file sono limitati al repository/worktree aperti.
+
+## Da DamnedCloud a eco_
+
+- `appId` (`com.damned.cloud`) e chiave di firma restano gli stessi: l'app installata si aggiorna sopra.
+- I link di associazione ora usano `idealeco://`; l'app apre ancora i vecchi `damnedcloud://`.
+- La pagina di associazione è su `https://damnedme.github.io/ideal-eco/pair/`.
+- L'alias della chiave nei secret resta `damnedcloud` (è un nome dentro il keystore, non visibile).
 
 ## Icona
 

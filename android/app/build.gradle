@@ -45,7 +45,7 @@ android {
         }
     }
     buildTypes {
-        // the published DamnedCloud.apk is the debug build, so the stable key goes there too
+        // the published ideal-eco.apk is the debug build, so the stable key goes there too
         debug {
             if (stableKeystore) signingConfig signingConfigs.stable
         }
