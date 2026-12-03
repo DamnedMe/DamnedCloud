@@ -1,5 +1,5 @@
 // Pure helpers of the Rilascio tab (screens/ReleaseScreen.tsx): what the desktop Release panel
-// (DamnedIDE PromotionPanel) decides and writes, in Italian. Checked by scripts/release.check.ts.
+// (Ideal PromotionPanel) decides and writes, in Italian. Checked by scripts/release.check.ts.
 import type {
   ReleaseChainItem, ReleaseChainStatus, ReleaseChainView, ReleaseCreated, ReleaseRepoPreview, ReleaseRole, ReleaseSide, ReleaseStage
 } from '../shared/remote/protocol'

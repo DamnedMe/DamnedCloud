@@ -104,7 +104,7 @@ export default function App() {
     return (
       <div className="app">
         <div className="center-screen">
-          <div className="logo">DAMNEDCLOUD</div>
+          <div className="logo">eco_</div>
           <div className="row" style={{ justifyContent: 'center' }}>
             <span className="spinner" />
           </div>
@@ -127,7 +127,7 @@ export default function App() {
       {pairing ? (
         <div className="conn-banner info">
           <span className="spinner" />
-          <span className="grow">{pairingCode ? `Conferma sul PC: codice ${pairingCode}` : 'Conferma l’associazione su DamnedIDE'}</span>
+          <span className="grow">{pairingCode ? `Conferma sul PC: codice ${pairingCode}` : 'Conferma l’associazione su Ideal'}</span>
         </div>
       ) : status !== 'open' ? (
         <div className="conn-banner">

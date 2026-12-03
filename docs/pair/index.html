@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#14141c" />
-    <title>DamnedCloud — associa il telefono</title>
+    <title>eco_ — associa il telefono</title>
     <style>
       :root { color-scheme: dark; }
       * { box-sizing: border-box; }
@@ -18,7 +18,7 @@
         width: 100%; max-width: 420px; background: #1e1e2e; border: 1px solid #33334a;
         border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px;
       }
-      .logo { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 700; color: #00ffff; text-align: center; letter-spacing: 1px; }
+      .logo { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 700; color: #a78bfa; text-align: center; letter-spacing: 1px; }
       p { margin: 0; font-size: 14px; line-height: 1.5; color: #9a9ab0; }
       ol { margin: 0; padding-left: 18px; color: #9a9ab0; font-size: 13px; line-height: 1.7; }
       a.btn, button.btn {
@@ -26,27 +26,27 @@
         width: 100%; padding: 14px; border-radius: 10px; border: none;
         font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
       }
-      .primary { background: #00ffff; color: #08282a; }
+      .primary { background: #8b5cf6; color: #ffffff; }
       .ghost { background: #262638; color: #e6e6f0; border: 1px solid #33334a; }
       .note { font-size: 12px; color: #6b6b82; text-align: center; }
       .hidden { display: none; }
-      code { font-family: ui-monospace, monospace; font-size: 12px; color: #00ffff; word-break: break-all; }
+      code { font-family: ui-monospace, monospace; font-size: 12px; color: #a78bfa; word-break: break-all; }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="logo">DAMNEDCLOUD</div>
-      <p>Associa questo telefono al tuo <strong>DamnedIDE</strong> per vedere e controllare il lavoro da remoto.</p>
+      <div class="logo">eco_</div>
+      <p>Associa questo telefono al tuo <strong>Ideal</strong> per vedere e controllare il lavoro da remoto.</p>
 
-      <a id="open" class="btn primary hidden" href="#">Apri DamnedCloud e associa</a>
-      <a id="download" class="btn ghost" href="https://github.com/DamnedMe/DamnedCloud/releases/latest/download/DamnedCloud.apk">
+      <a id="open" class="btn primary hidden" href="#">Apri eco_ e associa</a>
+      <a id="download" class="btn ghost" href="https://github.com/DamnedMe/ideal-eco/releases/latest/download/ideal-eco.apk">
         Scarica l'APK
       </a>
 
       <ol>
         <li>Installa <strong>Tailscale</strong> su telefono e PC e accedi con lo stesso account.</li>
         <li>Installa questa app (se non è già presente).</li>
-        <li>Torna qui e premi <strong>“Apri DamnedCloud e associa”</strong>.</li>
+        <li>Torna qui e premi <strong>“Apri eco_ e associa”</strong>.</li>
       </ol>
 
       <div id="manual" class="hidden">
@@ -63,10 +63,10 @@
         var openBtn = document.getElementById('open')
         var manual = document.getElementById('manual')
         var codeEl = document.getElementById('code')
-        var apkUrl = 'https://github.com/DamnedMe/DamnedCloud/releases/latest/download/DamnedCloud.apk'
+        var apkUrl = 'https://github.com/DamnedMe/ideal-eco/releases/latest/download/ideal-eco.apk'
 
         if (!payload) {
-          codeEl.textContent = 'Nessun codice nel link: apri il QR da DamnedIDE.'
+          codeEl.textContent = 'Nessun codice nel link: apri il QR da Ideal.'
           manual.classList.remove('hidden')
           return
         }
@@ -74,14 +74,14 @@
         codeEl.textContent = payload
         manual.classList.remove('hidden')
 
-        var deepLink = 'damnedcloud://pair?d=' + payload
+        var deepLink = 'idealeco://pair?d=' + payload
 
         // Android: intent:// opens the app if installed, otherwise falls back to the APK.
         var ua = navigator.userAgent.toLowerCase()
         if (ua.indexOf('android') >= 0) {
           openBtn.href =
             'intent://pair?d=' + payload +
-            '#Intent;scheme=damnedcloud;package=com.damned.cloud;' +
+            '#Intent;scheme=idealeco;package=app.ideal.eco;' +
             'S.browser_fallback_url=' + encodeURIComponent(apkUrl) + ';end'
         } else {
           openBtn.href = deepLink

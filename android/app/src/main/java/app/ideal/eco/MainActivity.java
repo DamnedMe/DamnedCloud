@@ -1,4 +1,4 @@
-package com.damned.cloud;
+package app.ideal.eco;
 
 import com.getcapacitor.BridgeActivity;
 

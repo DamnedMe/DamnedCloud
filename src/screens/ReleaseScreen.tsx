@@ -48,7 +48,7 @@ export function ReleaseScreen() {
       setStage((s) => s ?? next.stage)
     } catch (e) {
       setStateError(e instanceof RemoteError && e.code === 'unknown_command'
-        ? 'Aggiorna DamnedIDE sul desktop: questa versione non porta il rilascio sul telefono'
+        ? 'Aggiorna Ideal sul desktop: questa versione non porta il rilascio sul telefono'
         : (e as Error).message)
     }
   }, [send])
@@ -429,7 +429,7 @@ export function ReleaseScreen() {
         <section className="release-chains" aria-label="catene in corso">
           <div className="zone-head plain">
             <Link2 size={12} /> catene in corso
-            <span className="hint">seguite da DamnedIDE ogni 30 s, anche dopo un riavvio</span>
+            <span className="hint">seguite da Ideal ogni 30 s, anche dopo un riavvio</span>
           </div>
           {chains.map(renderChain)}
         </section>

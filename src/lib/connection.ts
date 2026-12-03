@@ -27,7 +27,7 @@ export class RemoteError extends Error {
 type Resolver = { resolve: (value: unknown) => void; reject: (error: unknown) => void }
 
 /**
- * Thin WebSocket transport for the DamnedCloud protocol. It maps request/response
+ * Thin WebSocket transport for the Ideal ↔ eco_ protocol. It maps request/response
  * envelopes to promises and routes events to topic subscribers.
  */
 export class RemoteConnection {

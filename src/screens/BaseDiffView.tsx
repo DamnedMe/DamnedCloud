@@ -88,7 +88,7 @@ export function BaseDiffView({ worktreePath, onClose }: Props) {
     } catch (e) {
       if (id !== request.current) return
       setError(e instanceof RemoteError && e.code === 'unknown_command'
-        ? 'Aggiorna DamnedIDE sul desktop: questa versione non porta il diff con develop sul telefono'
+        ? 'Aggiorna Ideal sul desktop: questa versione non porta il diff con develop sul telefono'
         : (e as Error).message)
     } finally {
       if (id === request.current) setLoading(false)

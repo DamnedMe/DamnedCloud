@@ -125,17 +125,21 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Stage APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk DamnedCloud.apk
+        # DamnedCloud.apk is the same file under the name the old DamnedCloud app downloads from its
+        # update button: it installs eco_ (a new app id) next to it, the way off the old app
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ideal-eco.apk
+          cp ideal-eco.apk DamnedCloud.apk
 
       - name: Check APK
         run: |
           BT="$ANDROID_HOME/build-tools/36.0.0"
           # ws:// to the bridge depends on it (res/xml/network_security_config.xml)
-          "$BT/aapt2" dump xmltree DamnedCloud.apk --file AndroidManifest.xml | grep -q networkSecurityConfig \
+          "$BT/aapt2" dump xmltree ideal-eco.apk --file AndroidManifest.xml | grep -q networkSecurityConfig \
             || { echo "::error::networkSecurityConfig missing from the APK manifest: ws:// to the bridge would be blocked"; exit 1; }
           # this fingerprint must not change between releases, or updates will not install:
           # android/signing-cert.sha256 pins it, and a release with another key fails here
-          CERT=$("$BT/apksigner" verify --print-certs DamnedCloud.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          CERT=$("$BT/apksigner" verify --print-certs ideal-eco.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
           echo "Signing certificate SHA-256: $CERT"
           if [ ! -f android/signing-cert.sha256 ]; then
             echo "::notice::android/signing-cert.sha256 is missing: commit this fingerprint there to pin the release key"
@@ -150,8 +154,8 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DamnedCloud
-          path: DamnedCloud.apk
+          name: ideal-eco
+          path: ideal-eco.apk
 
       # creates the tag vX.Y.Z on this commit and the release when they do not exist yet (push to main).
       # A tag or release made with GITHUB_TOKEN starts no workflow, so nothing builds the APK twice.
@@ -163,4 +167,6 @@ jobs:
           name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
-          files: DamnedCloud.apk
+          files: |
+            ideal-eco.apk
+            DamnedCloud.apk

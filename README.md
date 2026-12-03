@@ -1,8 +1,10 @@
-# DamnedCloud
+# eco_ · ideal eco_
 
-Client **Android** per il controllo remoto di [DamnedIDE](https://github.com/DamnedMe/DamnedIDE).
+_Già DamnedCloud. Repository: [DamnedMe/ideal-eco](https://github.com/DamnedMe/ideal-eco)._
 
-DamnedCloud si associa all'IDE in esecuzione sul PC (via **Tailscale**) e permette di
+Client **Android** per il controllo remoto di [Ideal](https://github.com/DamnedMe/Ideal) (già DamnedIDE).
+
+eco_ si associa all'IDE in esecuzione sul PC (via **Tailscale**) e permette di
 vedere e comandare da telefono, con una UI pensata per il mobile:
 
 - **Worktree** — elenco, selezione, stato; cambio repository tra le recenti dell'IDE
@@ -11,10 +13,10 @@ vedere e comandare da telefono, con una UI pensata per il mobile:
   col telefono in orizzontale; « editor » apre il file alla riga toccata (o alla prima modifica)
 - **Diff con develop** — su un worktree, « develop » in Modifiche mostra come nell'IDE tutte le modifiche
   del branch da quando è partito da develop (o dal branch padre, se impilato): commit già pushati e
-  modifiche in sospeso sommati per file, come nella PR; sola lettura (richiede DamnedIDE con `worktree.baseDiff`)
+  modifiche in sospeso sommati per file, come nella PR; sola lettura (richiede Ideal con `worktree.baseDiff`)
 - **Rilascio** — il pannello Rilascio dell'IDE (Azure DevOps): develop → qa, qa → prod o la catena
   develop → qa → prod per BE/FE, con branch, commit e work item da includere; le catene in corso
-  si seguono e si annullano dal telefono (richiede DamnedIDE con il rilascio remoto)
+  si seguono e si annullano dal telefono (richiede Ideal con il rilascio remoto)
 - **Editor** — albero file, lettura e modifica con salvataggio, numeri di riga
 - **Tema** — lo stesso dell'IDE (scuro/chiaro e colore primario), ricordato anche offline
 - **SQL** — connessioni già aperte sul desktop, database/tabelle, esecuzione query
@@ -26,7 +28,7 @@ che arrivano in produzione (qa → prod, catena) richiedono una conferma esplici
 ## Architettura
 
 ```
-DamnedIDE (PC)                         DamnedCloud (telefono)
+Ideal (PC)                             eco_ (telefono)
 ┌──────────────────────────┐           ┌───────────────────────┐
 │ Electron main            │           │ React + Capacitor     │
 │  remote.service          │  WebSocket│  connection / store   │
@@ -38,7 +40,7 @@ DamnedIDE (PC)                         DamnedCloud (telefono)
 ```
 
 Il protocollo condiviso è `src/shared/remote/protocol.ts` (copia gemella in
-`DamnedIDE/src/shared/remote/protocol.ts`; vanno tenuti allineati). Lo stesso vale per
+`Ideal/src/shared/remote/protocol.ts`; vanno tenuti allineati). Lo stesso vale per
 `src/shared/changeGroups.ts` (raggruppamento delle modifiche, gemello di quello dell'IDE).
 
 ## Sviluppo
@@ -56,7 +58,7 @@ Per l'APK in locale serve Java 21 + Android SDK:
 npm run android:apk   # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-In CI l'APK viene compilato e allegato alla Release come `DamnedCloud.apk`
+In CI l'APK viene compilato e allegato alla Release come `ideal-eco.apk` (più una copia `DamnedCloud.apk`, che il pulsante aggiorna della vecchia DamnedCloud scarica)
 (workflow `.github/workflows/android.yml`).
 
 Ogni merge su `main` pubblica da solo la release successiva: il workflow crea il tag `vX.Y.Z`
@@ -97,15 +99,15 @@ Per una build locale installabile sopra quella della CI: `ANDROID_KEYSTORE_FILE`
 
 ## Associazione
 
-In DamnedIDE, **Impostazioni → Accesso remoto**, ci sono due procedure separate e tre QR, mostrati
+In Ideal, **Impostazioni → Accesso remoto**, ci sono due procedure separate e tre QR, mostrati
 uno alla volta e grandi (passo 1 → passo 2):
 
 | Scheda | Passo 1 | Passo 2 |
 |---|---|---|
-| **App Android** | QR fisso per scaricare l'APK | QR di associazione `damnedcloud://pair?d=…` (generato, scade in 5 minuti) |
+| **App Android** | QR fisso per scaricare l'APK | QR di associazione `idealeco://pair?d=…` (generato, scade in 5 minuti) |
 | **Browser (webapp)** | QR fisso con l'indirizzo della webapp (`http://<pc>:8765/`) | QR di associazione come link della webapp `http://<pc>:8765/#…` |
 
-Il QR di associazione inquadrato con l'app Fotocamera del telefono apre direttamente DamnedCloud
+Il QR di associazione inquadrato con l'app Fotocamera del telefono apre direttamente eco_
 (scheda App) o la webapp già associata (scheda Browser). In alternativa, nella pagina di associazione,
 **Scansiona QR** lo legge: dal vivo dove il browser concede la fotocamera (l'app, una pagina https o
 localhost), altrimenti (webapp in http sulla LAN) da una foto del QR. Sul desktop compare una richiesta
@@ -120,7 +122,7 @@ il browser). Conviene quindi aggiungerla alla Home prima di associarla.
 - **App**: all'avvio e al ritorno in primo piano (al massimo ogni 6 ore) confronta la sua versione con
   l'ultima release su GitHub e propone **aggiorna**, che scarica l'APK; Android lo installa sopra la
   versione attuale, dati compresi. Verifica manuale in Impostazioni → Versioni.
-- **Webapp**: è la build inclusa in DamnedIDE; quando l'IDE viene aggiornato, la pagina aperta si
+- **Webapp**: è la build inclusa in Ideal; quando l'IDE viene aggiornato, la pagina aperta si
   ricarica da sola alla riconnessione.
 
 ## Sicurezza
@@ -132,3 +134,18 @@ il browser). Conviene quindi aggiungerla alla Home prima di associarla.
 - Il PAT di Azure DevOps resta sul PC: il bridge rilegge tutto prima di creare le PR e crea solo
   PR di promozione tra i branch develop / qa / prod (mai cancellati, policy mai bypassate).
 - I percorsi file sono limitati al repository/worktree aperti.
+
+## Da DamnedCloud a eco_
+
+- eco_ è un'app nuova (`app.ideal.eco`): si installa accanto a DamnedCloud, che poi si disinstalla,
+  e il telefono va associato di nuovo dall'IDE (Ideal).
+- Il pulsante «aggiorna» della vecchia DamnedCloud scarica la copia `DamnedCloud.apk` della release,
+  cioè eco_: è la strada per passare alla nuova app.
+- I link di associazione usano `idealeco://`; la pagina è su `https://damnedme.github.io/ideal-eco/pair/`.
+- La chiave di firma è la stessa; l'alias nei secret resta `damnedcloud` (è un nome dentro il keystore, non visibile).
+
+## Icona
+
+Le icone del launcher (normale, tonda, foreground adattivo) e gli splash si generano da
+`assets/eco-mark.svg`: `npm i --no-save sharp && node scripts/generate-icons.mjs`. Lo sfondo
+dell'icona adattiva è il gradiente vettoriale in `res/drawable/ic_launcher_background.xml`.

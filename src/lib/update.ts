@@ -11,7 +11,7 @@ export interface AppUpdate {
 
 /**
  * The APK checks the latest GitHub release against its own version. The webapp never does: it is
- * the build shipped with DamnedIDE and follows the IDE (see `reloadOnIdeUpdate` in the store).
+ * the build shipped with Ideal and follows the IDE (see `reloadOnIdeUpdate` in the store).
  */
 export async function checkAppUpdate(): Promise<AppUpdate | null> {
   if (!Capacitor.isNativePlatform()) return null

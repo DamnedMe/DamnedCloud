@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
-  appId: 'com.damned.cloud',
-  appName: 'DamnedCloud',
+  appId: 'app.ideal.eco',
+  appName: 'eco_',
   webDir: 'dist',
   server: {
     androidScheme: 'https'
